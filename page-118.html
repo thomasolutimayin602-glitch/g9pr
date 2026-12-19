@@ -679,7 +679,7 @@
   </div>
 
   <script>
-    const hotspots = [{"id": "hotspot_118_0", "text": "メモ", "kind": "vocab", "bbox": [100.49, 364.69, 124.49, 376.69], "rects": [[100.49, 364.69, 124.49, 376.69]], "char_ids": ["p118_c158", "p118_c159"], "audioSrc": "audio/9060a06d59ff8416.mp3", "words": [{"word": "メモ", "char_ids": ["p118_c158", "p118_c159"], "is_punct": false, "audioSrc": "audio/9060a06d59ff8416.mp3", "rect": [100.49, 364.69, 124.49, 376.69], "rects": [[100.49, 364.69, 124.49, 376.69]]}], "audioType": "tts"}];
+    const hotspots = [{"id": "hotspot_118_0", "kind": "vocab", "text": "メモ", "char_ids": ["p118_c158", "p118_c159"], "bbox": [100.49, 364.69, 124.49, 376.69], "rects": [[100.49, 364.69, 124.49, 376.69]], "audioSrc": "audio/1747e0fdc36f9c73.mp3", "audioType": "tts", "words": [{"word": "メモ", "char_ids": ["p118_c158", "p118_c159"], "is_punct": false, "audioSrc": "audio/1747e0fdc36f9c73.mp3", "rect": [100.49, 364.69, 124.49, 376.69], "rects": [[100.49, 364.69, 124.49, 376.69]], "audioType": "tts", "start": 0.02, "end": 0.25}]}];
     const pageScale = document.querySelector('.page-scale');
     const pageNative = document.querySelector('#pageNative');
     
@@ -910,7 +910,7 @@
 
       // If parent sentence has authentic original audio and word has exact timestamps:
       // Play directly from parent authentic recording range [word.start, word.end]
-      if (hotspot.audioType === 'source' && hotspot.audioSrc && word.start !== undefined && word.end !== undefined) {
+      if (hotspot.audioSrc && word.start !== undefined && word.end !== undefined && (hotspot.audioType === 'source' || !word.audioSrc || word.audioSrc === hotspot.audioSrc)) {
         audioPlayer.src = hotspot.audioSrc;
         audioPlayer.playbackRate = currentSpeed;
         const st = Math.max(0, word.start - 0.02);

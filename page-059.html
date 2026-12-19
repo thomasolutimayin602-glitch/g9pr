@@ -685,7 +685,7 @@
           </div>
           <div class="overlay">
             <div class="point-hotspot vocab" data-id="hotspot_59_0"><div class="sentence-hit" style="left:148.92px;top:343.96px;width:52.50px;height:10.50px;" title="アドバイス"></div><div class="word-hit" data-hid="hotspot_59_0" data-widx="0" style="left:148.92px;top:343.96px;width:52.50px;height:10.50px;" title="单击读整句，双击单独读词：アドバイス"></div></div>
-<div class="point-hotspot vocab" data-id="hotspot_59_1"><div class="sentence-hit" style="left:349.89px;top:343.96px;width:21.00px;height:10.50px;" title="理由"></div><div class="word-hit" data-hid="hotspot_59_1" data-widx="0" style="left:349.89px;top:343.96px;width:21.00px;height:10.50px;" title="单击读整句，双击单独读词：理由"></div></div>
+            <div class="point-hotspot vocab" data-id="hotspot_59_1"><div class="sentence-hit" style="left:349.89px;top:343.96px;width:21.00px;height:10.50px;" title="理由"></div><div class="word-hit" data-hid="hotspot_59_1" data-widx="0" style="left:349.89px;top:343.96px;width:21.00px;height:10.50px;" title="单击读整句，双击单独读词：理由"></div></div>
           </div>
         </div>
       </div>
@@ -715,7 +715,7 @@
   </div>
 
   <script>
-    const hotspots = [{"id": "hotspot_59_0", "text": "アドバイス", "kind": "vocab", "bbox": [148.92, 343.96, 201.42, 354.46], "rects": [[148.92, 343.96, 201.42, 354.46]], "char_ids": ["p59_c187", "p59_c188", "p59_c189", "p59_c190", "p59_c191"], "audioSrc": "audio/2129038bf6d54a15.mp3", "words": [{"word": "アドバイス", "char_ids": ["p59_c187", "p59_c188", "p59_c189", "p59_c190", "p59_c191"], "is_punct": false, "audioSrc": "audio/2129038bf6d54a15.mp3", "rect": [148.92, 343.96, 201.42, 354.46], "rects": [[148.92, 343.96, 201.42, 354.46]]}], "audioType": "tts"}, {"id": "hotspot_59_1", "text": "理由", "kind": "vocab", "bbox": [349.89, 343.96, 370.89, 354.46], "rects": [[349.89, 343.96, 370.89, 354.46]], "char_ids": ["p59_c192", "p59_c193"], "audioSrc": "audio/a207006f195175f4.mp3", "words": [{"word": "理由", "char_ids": ["p59_c192", "p59_c193"], "is_punct": false, "audioSrc": "audio/a207006f195175f4.mp3", "rect": [349.89, 343.96, 370.89, 354.46], "rects": [[349.89, 343.96, 370.89, 354.46]]}], "audioType": "tts"}];
+    const hotspots = [{"id": "hotspot_59_0", "kind": "vocab", "text": "アドバイス", "char_ids": ["p59_c187", "p59_c188", "p59_c189", "p59_c190", "p59_c191"], "bbox": [148.92, 343.96, 201.42, 354.46], "rects": [[148.92, 343.96, 201.42, 354.46]], "audioSrc": "audio/2129038bf6d54a15.mp3", "audioType": "tts", "words": [{"word": "アドバイス", "char_ids": ["p59_c187", "p59_c188", "p59_c189", "p59_c190", "p59_c191"], "is_punct": false, "audioSrc": "audio/2129038bf6d54a15.mp3", "rect": [148.92, 343.96, 201.42, 354.46], "rects": [[148.92, 343.96, 201.42, 354.46]], "audioType": "tts", "start": 0.02, "end": 0.92}]}, {"id": "hotspot_59_1", "kind": "vocab", "text": "理由", "char_ids": ["p59_c192", "p59_c193"], "bbox": [349.89, 343.96, 370.89, 354.46], "rects": [[349.89, 343.96, 370.89, 354.46]], "audioSrc": "audio/3d0e65f437df9e61.mp3", "audioType": "tts", "words": [{"word": "理由", "char_ids": ["p59_c192", "p59_c193"], "is_punct": false, "audioSrc": "audio/3d0e65f437df9e61.mp3", "rect": [349.89, 343.96, 370.89, 354.46], "rects": [[349.89, 343.96, 370.89, 354.46]], "audioType": "tts", "start": 0.02, "end": 0.38}]}];
     const pageScale = document.querySelector('.page-scale');
     const pageNative = document.querySelector('#pageNative');
     
@@ -946,7 +946,7 @@
 
       // If parent sentence has authentic original audio and word has exact timestamps:
       // Play directly from parent authentic recording range [word.start, word.end]
-      if (hotspot.audioType === 'source' && hotspot.audioSrc && word.start !== undefined && word.end !== undefined) {
+      if (hotspot.audioSrc && word.start !== undefined && word.end !== undefined && (hotspot.audioType === 'source' || !word.audioSrc || word.audioSrc === hotspot.audioSrc)) {
         audioPlayer.src = hotspot.audioSrc;
         audioPlayer.playbackRate = currentSpeed;
         const st = Math.max(0, word.start - 0.02);

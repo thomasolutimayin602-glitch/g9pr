@@ -698,7 +698,7 @@
 <span id="p209_c226" class="pdf-char" style="left:413.79px;top:714.95px;width:18.00px;height:18.00px;font-size:18.00px;color:#000000;">用</span>
           </div>
           <div class="overlay">
-            
+
           </div>
         </div>
       </div>
@@ -958,7 +958,7 @@
 
       // If parent sentence has authentic original audio and word has exact timestamps:
       // Play directly from parent authentic recording range [word.start, word.end]
-      if (hotspot.audioType === 'source' && hotspot.audioSrc && word.start !== undefined && word.end !== undefined) {
+      if (hotspot.audioSrc && word.start !== undefined && word.end !== undefined && (hotspot.audioType === 'source' || !word.audioSrc || word.audioSrc === hotspot.audioSrc)) {
         audioPlayer.src = hotspot.audioSrc;
         audioPlayer.playbackRate = currentSpeed;
         const st = Math.max(0, word.start - 0.02);

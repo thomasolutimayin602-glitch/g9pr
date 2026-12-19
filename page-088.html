@@ -580,7 +580,7 @@
 <span id="p88_c108" class="pdf-char" style="left:413.79px;top:714.95px;width:18.00px;height:18.00px;font-size:18.00px;color:#000000;">用</span>
           </div>
           <div class="overlay">
-            <div class="point-hotspot sentence" data-id="hotspot_88_0"><div class="sentence-hit" style="left:182.79px;top:110.78px;width:165.00px;height:27.50px;" title="小さな架け橋"></div><div class="word-hit" data-hid="hotspot_88_0" data-widx="0" style="left:182.79px;top:110.78px;width:82.50px;height:27.50px;" title="单击读整句，双击单独读词：小さな"></div><div class="word-hit" data-hid="hotspot_88_0" data-widx="1" style="left:265.29px;top:110.78px;width:82.50px;height:27.50px;" title="单击读整句，双击单独读词：架け橋"></div></div>
+            <div class="point-hotspot vocab" data-id="hotspot_88_0"><div class="sentence-hit" style="left:182.79px;top:110.78px;width:165.00px;height:27.50px;" title="小さな架け橋"></div><div class="word-hit" data-hid="hotspot_88_0" data-widx="0" style="left:182.79px;top:110.78px;width:82.50px;height:27.50px;" title="单击读整句，双击单独读词：小さな"></div><div class="word-hit" data-hid="hotspot_88_0" data-widx="1" style="left:265.29px;top:110.78px;width:82.50px;height:27.50px;" title="单击读整句，双击单独读词：架け橋"></div></div>
           </div>
         </div>
       </div>
@@ -601,7 +601,7 @@
         </div>
         <div class="sidebar-content">
           <ul class="point-list">
-            <li class="point-item sentence" data-id="hotspot_88_0"><span class="badge badge-sentence">整句</span><span class="audio-badge source">原声</span><span class="item-text">小さな架け橋</span></li>
+            <li class="point-item vocab" data-id="hotspot_88_0"><span class="badge badge-vocab">词汇</span><span class="audio-badge source">原声</span><span class="item-text">小さな架け橋</span></li>
           </ul>
         </div>
       </div>
@@ -609,7 +609,7 @@
   </div>
 
   <script>
-    const hotspots = [{"id": "hotspot_88_0", "text": "小さな架け橋", "kind": "sentence", "bbox": [182.79, 110.78, 347.79, 138.28], "rects": [[182.79, 110.78, 347.79, 138.28]], "char_ids": ["p88_c47", "p88_c48", "p88_c49", "p88_c50", "p88_c51", "p88_c52"], "audioSrc": "audio/f30dc21e898e69ba.mp3", "words": [{"word": "小さな", "char_ids": ["p88_c47", "p88_c48", "p88_c49"], "is_punct": false, "audioSrc": "audio/dbf52c152ff439aa.mp3", "rect": [182.79, 110.78, 265.29, 138.28], "rects": [[182.79, 110.78, 265.29, 138.28]], "start": 0.0, "end": 0.76, "audioType": "source"}, {"word": "架け橋", "char_ids": ["p88_c50", "p88_c51", "p88_c52"], "is_punct": false, "audioSrc": "audio/f2d394250a3d7009.mp3", "rect": [265.29, 110.78, 347.79, 138.28], "rects": [[265.29, 110.78, 347.79, 138.28]], "start": 0.76, "end": 1.32, "audioType": "source"}], "audioType": "source"}];
+    const hotspots = [{"id": "hotspot_88_0", "kind": "vocab", "text": "小さな架け橋", "char_ids": ["p88_c47", "p88_c48", "p88_c49", "p88_c50", "p88_c51", "p88_c52"], "bbox": [182.79, 110.78, 347.79, 138.28], "rects": [[182.79, 110.78, 347.79, 138.28]], "audioSrc": "audio/056e83e2aeb813d3.mp3", "audioType": "source", "words": [{"word": "小さな", "char_ids": ["p88_c47", "p88_c48", "p88_c49"], "is_punct": false, "audioSrc": "audio/056e83e2aeb813d3.mp3", "rect": [182.79, 110.78, 265.29, 138.28], "rects": [[182.79, 110.78, 265.29, 138.28]], "audioType": "source", "start": 0.0, "end": 0.54}, {"word": "架け橋", "char_ids": ["p88_c50", "p88_c51", "p88_c52"], "is_punct": false, "audioSrc": "audio/056e83e2aeb813d3.mp3", "rect": [265.29, 110.78, 347.79, 138.28], "rects": [[265.29, 110.78, 347.79, 138.28]], "audioType": "source", "start": 0.54, "end": 1.06}]}];
     const pageScale = document.querySelector('.page-scale');
     const pageNative = document.querySelector('#pageNative');
     
@@ -840,7 +840,7 @@
 
       // If parent sentence has authentic original audio and word has exact timestamps:
       // Play directly from parent authentic recording range [word.start, word.end]
-      if (hotspot.audioType === 'source' && hotspot.audioSrc && word.start !== undefined && word.end !== undefined) {
+      if (hotspot.audioSrc && word.start !== undefined && word.end !== undefined && (hotspot.audioType === 'source' || !word.audioSrc || word.audioSrc === hotspot.audioSrc)) {
         audioPlayer.src = hotspot.audioSrc;
         audioPlayer.playbackRate = currentSpeed;
         const st = Math.max(0, word.start - 0.02);

@@ -541,7 +541,7 @@
 <span id="p217_c69" class="pdf-char" style="left:413.79px;top:714.95px;width:18.00px;height:18.00px;font-size:18.00px;color:#000000;">用</span>
           </div>
           <div class="overlay">
-            <div class="point-hotspot vocab" data-id="hotspot_217_0"><div class="sentence-hit" style="left:94.13px;top:121.88px;width:73.50px;height:10.50px;" title="林美恵子さんへ"></div><div class="word-hit" data-hid="hotspot_217_0" data-widx="0" style="left:94.13px;top:121.88px;width:73.50px;height:10.50px;" title="单击读整句，双击单独读词：林美恵子さんへ"></div></div>
+            <div class="point-hotspot vocab" data-id="hotspot_217_0"><div class="sentence-hit" style="left:94.13px;top:121.88px;width:73.50px;height:10.50px;" title="林美恵子さんへ"></div><div class="word-hit" data-hid="hotspot_217_0" data-widx="0" style="left:94.13px;top:121.88px;width:42.00px;height:10.50px;" title="单击读整句，双击单独读词：林美恵子"></div><div class="word-hit" data-hid="hotspot_217_0" data-widx="1" style="left:136.13px;top:121.88px;width:21.00px;height:10.50px;" title="单击读整句，双击单独读词：さん"></div><div class="word-hit" data-hid="hotspot_217_0" data-widx="2" style="left:157.13px;top:121.88px;width:10.50px;height:10.50px;" title="单击读整句，双击单独读词：へ"></div></div>
           </div>
         </div>
       </div>
@@ -570,7 +570,7 @@
   </div>
 
   <script>
-    const hotspots = [{"id": "hotspot_217_0", "text": "林美恵子さんへ", "kind": "vocab", "bbox": [94.13, 121.88, 167.63, 132.38], "rects": [[94.13, 121.88, 167.63, 132.38]], "char_ids": ["p217_c19", "p217_c20", "p217_c21", "p217_c22", "p217_c23", "p217_c24", "p217_c25"], "audioSrc": "audio/6886c8163d2e9d20.mp3", "words": [{"word": "林美恵子さんへ", "char_ids": ["p217_c19", "p217_c20", "p217_c21", "p217_c22", "p217_c23", "p217_c24", "p217_c25"], "is_punct": false, "audioSrc": "audio/6886c8163d2e9d20.mp3", "rect": [94.13, 121.88, 167.63, 132.38], "rects": [[94.13, 121.88, 167.63, 132.38]]}], "audioType": "tts"}];
+    const hotspots = [{"id": "hotspot_217_0", "kind": "vocab", "text": "林美恵子さんへ", "char_ids": ["p217_c19", "p217_c20", "p217_c21", "p217_c22", "p217_c23", "p217_c24", "p217_c25"], "bbox": [94.13, 121.88, 167.63, 132.38], "rects": [[94.13, 121.88, 167.63, 132.38]], "audioSrc": "audio/fd190c2faddf55d2.mp3", "audioType": "tts", "words": [{"word": "林美恵子", "char_ids": ["p217_c19", "p217_c20", "p217_c21", "p217_c22"], "is_punct": false, "audioSrc": "audio/fd190c2faddf55d2.mp3", "rect": [94.13, 121.88, 136.13, 132.38], "rects": [[94.13, 121.88, 136.13, 132.38]], "audioType": "tts", "start": 0.0, "end": 0.8}, {"word": "さん", "char_ids": ["p217_c23", "p217_c24"], "is_punct": false, "audioSrc": "audio/fd190c2faddf55d2.mp3", "rect": [136.13, 121.88, 157.13, 132.38], "rects": [[136.13, 121.88, 157.13, 132.38]], "audioType": "tts", "start": 0.8, "end": 1.02}, {"word": "へ", "char_ids": ["p217_c25"], "is_punct": false, "audioSrc": "audio/fd190c2faddf55d2.mp3", "rect": [157.13, 121.88, 167.63, 132.38], "rects": [[157.13, 121.88, 167.63, 132.38]], "audioType": "tts", "start": 1.02, "end": 1.22}]}];
     const pageScale = document.querySelector('.page-scale');
     const pageNative = document.querySelector('#pageNative');
     
@@ -801,7 +801,7 @@
 
       // If parent sentence has authentic original audio and word has exact timestamps:
       // Play directly from parent authentic recording range [word.start, word.end]
-      if (hotspot.audioType === 'source' && hotspot.audioSrc && word.start !== undefined && word.end !== undefined) {
+      if (hotspot.audioSrc && word.start !== undefined && word.end !== undefined && (hotspot.audioType === 'source' || !word.audioSrc || word.audioSrc === hotspot.audioSrc)) {
         audioPlayer.src = hotspot.audioSrc;
         audioPlayer.playbackRate = currentSpeed;
         const st = Math.max(0, word.start - 0.02);

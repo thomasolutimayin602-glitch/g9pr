@@ -589,7 +589,7 @@
   </div>
 
   <script>
-    const hotspots = [{"id": "hotspot_140_0", "text": "明るい未来", "kind": "sentence", "bbox": [182.8, 110.78, 320.3, 138.28], "rects": [[182.8, 110.78, 320.3, 138.28]], "char_ids": ["p140_c65", "p140_c66", "p140_c67", "p140_c68", "p140_c69"], "audioSrc": "audio/4a6ec5534b88af84.mp3", "words": [{"word": "明るい", "char_ids": ["p140_c65", "p140_c66", "p140_c67"], "is_punct": false, "audioSrc": "audio/fcbb1f211c114eac.mp3", "rect": [182.8, 110.78, 265.3, 138.28], "rects": [[182.8, 110.78, 265.3, 138.28]], "start": 0.0, "end": 0.7, "audioType": "source"}, {"word": "未来", "char_ids": ["p140_c68", "p140_c69"], "is_punct": false, "audioSrc": "audio/48595908a409cc0a.mp3", "rect": [265.3, 110.78, 320.3, 138.28], "rects": [[265.3, 110.78, 320.3, 138.28]], "start": 0.7, "end": 1.1, "audioType": "source"}], "audioType": "source"}];
+    const hotspots = [{"id": "hotspot_140_0", "kind": "sentence", "text": "明るい未来", "char_ids": ["p140_c65", "p140_c66", "p140_c67", "p140_c68", "p140_c69"], "bbox": [182.8, 110.78, 320.3, 138.28], "rects": [[182.8, 110.78, 320.3, 138.28]], "audioSrc": "audio/b526d9efe59c0ad1.mp3", "audioType": "source", "words": [{"word": "明るい", "char_ids": ["p140_c65", "p140_c66", "p140_c67"], "is_punct": false, "audioSrc": "audio/b526d9efe59c0ad1.mp3", "rect": [182.8, 110.78, 265.3, 138.28], "rects": [[182.8, 110.78, 265.3, 138.28]], "audioType": "source", "start": 0.0, "end": 0.5}, {"word": "未来", "char_ids": ["p140_c68", "p140_c69"], "is_punct": false, "audioSrc": "audio/b526d9efe59c0ad1.mp3", "rect": [265.3, 110.78, 320.3, 138.28], "rects": [[265.3, 110.78, 320.3, 138.28]], "audioType": "source", "start": 0.5, "end": 0.82}]}];
     const pageScale = document.querySelector('.page-scale');
     const pageNative = document.querySelector('#pageNative');
     
@@ -820,7 +820,7 @@
 
       // If parent sentence has authentic original audio and word has exact timestamps:
       // Play directly from parent authentic recording range [word.start, word.end]
-      if (hotspot.audioType === 'source' && hotspot.audioSrc && word.start !== undefined && word.end !== undefined) {
+      if (hotspot.audioSrc && word.start !== undefined && word.end !== undefined && (hotspot.audioType === 'source' || !word.audioSrc || word.audioSrc === hotspot.audioSrc)) {
         audioPlayer.src = hotspot.audioSrc;
         audioPlayer.playbackRate = currentSpeed;
         const st = Math.max(0, word.start - 0.02);

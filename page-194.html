@@ -583,7 +583,7 @@
 <span id="p194_c111" class="pdf-char" style="left:413.79px;top:714.95px;width:18.00px;height:18.00px;font-size:18.00px;color:#000000;">用</span>
           </div>
           <div class="overlay">
-            
+            <div class="point-hotspot sentence" data-id="hotspot_194_0"><div class="sentence-hit" style="left:202.17px;top:92.11px;width:165.00px;height:27.50px;" title="北斗衛星測位システム"></div><div class="sentence-hit" style="left:199.09px;top:127.12px;width:110.00px;height:27.50px;" title="北斗衛星測位システム"></div><div class="word-hit" data-hid="hotspot_194_0" data-widx="0" style="left:202.17px;top:92.11px;width:165.00px;height:27.50px;" title="单击读整句，双击单独读词：北斗衛星測位システム"></div><div class="word-hit" data-hid="hotspot_194_0" data-widx="0" style="left:199.09px;top:127.12px;width:110.00px;height:27.50px;" title="单击读整句，双击单独读词：北斗衛星測位システム"></div></div>
           </div>
         </div>
       </div>
@@ -604,7 +604,7 @@
         </div>
         <div class="sidebar-content">
           <ul class="point-list">
-            
+            <li class="point-item sentence" data-id="hotspot_194_0"><span class="badge badge-sentence">整句</span><span class="audio-badge source">原声</span><span class="item-text">北斗衛星測位システム</span></li>
           </ul>
         </div>
       </div>
@@ -612,7 +612,7 @@
   </div>
 
   <script>
-    const hotspots = [];
+    const hotspots = [{"id": "hotspot_194_0", "kind": "sentence", "text": "北斗衛星測位システム", "char_ids": ["p194_c45", "p194_c46", "p194_c47", "p194_c48", "p194_c49", "p194_c50", "p194_c61", "p194_c62", "p194_c63", "p194_c64"], "bbox": [199.09, 92.11, 367.17, 154.62], "rects": [[202.17, 92.11, 367.17, 119.61], [199.09, 127.12, 309.09, 154.62]], "audioSrc": "audio/d9df45eca3d6f5ef.mp3", "audioType": "source", "words": [{"word": "北斗衛星測位システム", "char_ids": ["p194_c45", "p194_c46", "p194_c47", "p194_c48", "p194_c49", "p194_c50", "p194_c61", "p194_c62", "p194_c63", "p194_c64"], "is_punct": false, "audioSrc": "audio/d9df45eca3d6f5ef.mp3", "rect": [202.17, 92.11, 367.17, 119.61], "rects": [[202.17, 92.11, 367.17, 119.61], [199.09, 127.12, 309.09, 154.62]], "audioType": "source", "start": 0.02, "end": 1.88}]}];
     const pageScale = document.querySelector('.page-scale');
     const pageNative = document.querySelector('#pageNative');
     
@@ -843,7 +843,7 @@
 
       // If parent sentence has authentic original audio and word has exact timestamps:
       // Play directly from parent authentic recording range [word.start, word.end]
-      if (hotspot.audioType === 'source' && hotspot.audioSrc && word.start !== undefined && word.end !== undefined) {
+      if (hotspot.audioSrc && word.start !== undefined && word.end !== undefined && (hotspot.audioType === 'source' || !word.audioSrc || word.audioSrc === hotspot.audioSrc)) {
         audioPlayer.src = hotspot.audioSrc;
         audioPlayer.playbackRate = currentSpeed;
         const st = Math.max(0, word.start - 0.02);

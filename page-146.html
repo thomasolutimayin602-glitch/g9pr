@@ -579,7 +579,7 @@
 <span id="p146_c107" class="pdf-char" style="left:413.79px;top:714.95px;width:18.00px;height:18.00px;font-size:18.00px;color:#000000;">用</span>
           </div>
           <div class="overlay">
-            <div class="point-hotspot vocab" data-id="hotspot_146_0"><div class="sentence-hit" style="left:249.51px;top:103.17px;width:52.50px;height:10.50px;" title="わたしの夢"></div><div class="word-hit" data-hid="hotspot_146_0" data-widx="0" style="left:249.51px;top:103.17px;width:52.50px;height:10.50px;" title="单击读整句，双击单独读词：わたしの夢"></div></div>
+            <div class="point-hotspot vocab" data-id="hotspot_146_0"><div class="sentence-hit" style="left:249.51px;top:103.17px;width:52.50px;height:10.50px;" title="わたしの夢"></div><div class="word-hit" data-hid="hotspot_146_0" data-widx="0" style="left:249.51px;top:103.17px;width:31.50px;height:10.50px;" title="单击读整句，双击单独读词：わたし"></div><div class="word-hit" data-hid="hotspot_146_0" data-widx="1" style="left:281.01px;top:103.17px;width:10.50px;height:10.50px;" title="单击读整句，双击单独读词：の"></div><div class="word-hit" data-hid="hotspot_146_0" data-widx="2" style="left:291.51px;top:103.17px;width:10.50px;height:10.50px;" title="单击读整句，双击单独读词：夢"></div></div>
           </div>
         </div>
       </div>
@@ -600,7 +600,7 @@
         </div>
         <div class="sidebar-content">
           <ul class="point-list">
-            <li class="point-item vocab" data-id="hotspot_146_0"><span class="badge badge-vocab">词汇</span><span class="audio-badge source">原声</span><span class="item-text">わたしの夢</span></li>
+            <li class="point-item vocab" data-id="hotspot_146_0"><span class="badge badge-vocab">词汇</span><span class="audio-badge synth">合成</span><span class="item-text">わたしの夢</span></li>
           </ul>
         </div>
       </div>
@@ -608,7 +608,7 @@
   </div>
 
   <script>
-    const hotspots = [{"id": "hotspot_146_0", "text": "わたしの夢", "kind": "vocab", "bbox": [249.51, 103.17, 302.01, 113.67], "rects": [[249.51, 103.17, 302.01, 113.67]], "char_ids": ["p146_c18", "p146_c19", "p146_c20", "p146_c21", "p146_c22"], "audioSrc": "audio/6fa1e013c3edaebc.mp3", "words": [{"word": "わたしの夢", "char_ids": ["p146_c18", "p146_c19", "p146_c20", "p146_c21", "p146_c22"], "is_punct": false, "audioSrc": "audio/6fa1e013c3edaebc.mp3", "rect": [249.51, 103.17, 302.01, 113.67], "rects": [[249.51, 103.17, 302.01, 113.67]]}], "audioType": "source"}];
+    const hotspots = [{"id": "hotspot_146_0", "kind": "vocab", "text": "わたしの夢", "char_ids": ["p146_c18", "p146_c19", "p146_c20", "p146_c21", "p146_c22"], "bbox": [249.51, 103.17, 302.01, 113.67], "rects": [[249.51, 103.17, 302.01, 113.67]], "audioSrc": "audio/2ef4642d86ee25e5.mp3", "audioType": "tts", "words": [{"word": "わたし", "char_ids": ["p146_c18", "p146_c19", "p146_c20"], "is_punct": false, "audioSrc": "audio/2ef4642d86ee25e5.mp3", "rect": [249.51, 103.17, 281.01, 113.67], "rects": [[249.51, 103.17, 281.01, 113.67]], "audioType": "tts", "start": 0.0, "end": 0.3}, {"word": "の", "char_ids": ["p146_c21"], "is_punct": false, "audioSrc": "audio/2ef4642d86ee25e5.mp3", "rect": [281.01, 103.17, 291.51, 113.67], "rects": [[281.01, 103.17, 291.51, 113.67]], "audioType": "tts", "start": 0.3, "end": 0.5}, {"word": "夢", "char_ids": ["p146_c22"], "is_punct": false, "audioSrc": "audio/2ef4642d86ee25e5.mp3", "rect": [291.51, 103.17, 302.01, 113.67], "rects": [[291.51, 103.17, 302.01, 113.67]], "audioType": "tts", "start": 0.5, "end": 0.72}]}];
     const pageScale = document.querySelector('.page-scale');
     const pageNative = document.querySelector('#pageNative');
     
@@ -839,7 +839,7 @@
 
       // If parent sentence has authentic original audio and word has exact timestamps:
       // Play directly from parent authentic recording range [word.start, word.end]
-      if (hotspot.audioType === 'source' && hotspot.audioSrc && word.start !== undefined && word.end !== undefined) {
+      if (hotspot.audioSrc && word.start !== undefined && word.end !== undefined && (hotspot.audioType === 'source' || !word.audioSrc || word.audioSrc === hotspot.audioSrc)) {
         audioPlayer.src = hotspot.audioSrc;
         audioPlayer.playbackRate = currentSpeed;
         const st = Math.max(0, word.start - 0.02);

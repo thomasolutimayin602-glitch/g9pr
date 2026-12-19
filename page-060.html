@@ -557,7 +557,7 @@
 <span id="p60_c85" class="pdf-char" style="left:413.79px;top:714.95px;width:18.00px;height:18.00px;font-size:18.00px;color:#000000;">用</span>
           </div>
           <div class="overlay">
-            <div class="point-hotspot sentence" data-id="hotspot_60_0"><div class="sentence-hit" style="left:420.60px;top:623.32px;width:21.00px;height:12.80px;" title="俳句"></div><div class="word-hit" data-hid="hotspot_60_0" data-widx="0" style="left:420.60px;top:623.32px;width:21.00px;height:12.80px;" title="单击读整句，双击单独读词：俳句"></div></div>
+            <div class="point-hotspot vocab" data-id="hotspot_60_0"><div class="sentence-hit" style="left:182.80px;top:110.78px;width:55.00px;height:27.50px;" title="俳句"></div><div class="word-hit" data-hid="hotspot_60_0" data-widx="0" style="left:182.80px;top:110.78px;width:55.00px;height:27.50px;" title="单击读整句，双击单独读词：俳句"></div></div>
           </div>
         </div>
       </div>
@@ -578,7 +578,7 @@
         </div>
         <div class="sidebar-content">
           <ul class="point-list">
-            <li class="point-item sentence" data-id="hotspot_60_0"><span class="badge badge-sentence">整句</span><span class="audio-badge source">原声</span><span class="item-text">俳句</span></li>
+            <li class="point-item vocab" data-id="hotspot_60_0"><span class="badge badge-vocab">词汇</span><span class="audio-badge source">原声</span><span class="item-text">俳句</span></li>
           </ul>
         </div>
       </div>
@@ -586,7 +586,7 @@
   </div>
 
   <script>
-    const hotspots = [{"id": "hotspot_60_0", "text": "俳句", "kind": "sentence", "bbox": [420.6, 623.32, 441.6, 636.12], "rects": [[420.6, 623.32, 441.6, 636.12]], "char_ids": ["p60_c16", "p60_c17"], "audioSrc": "audio/318ede5e42fcd50d.mp3", "words": [{"word": "俳句", "char_ids": ["p60_c16", "p60_c17"], "is_punct": false, "audioSrc": "audio/318ede5e42fcd50d.mp3", "rect": [420.6, 623.32, 441.6, 636.12], "rects": [[420.6, 623.32, 441.6, 636.12]], "start": 0.0, "end": 0.66, "audioType": "source"}], "audioType": "source"}];
+    const hotspots = [{"id": "hotspot_60_0", "kind": "vocab", "text": "俳句", "char_ids": ["p60_c55", "p60_c56"], "bbox": [182.8, 110.78, 237.8, 138.28], "rects": [[182.8, 110.78, 237.8, 138.28]], "audioSrc": "audio/318ede5e42fcd50d.mp3", "audioType": "source", "words": [{"word": "俳句", "char_ids": ["p60_c55", "p60_c56"], "is_punct": false, "audioSrc": "audio/318ede5e42fcd50d.mp3", "rect": [182.8, 110.78, 237.8, 138.28], "rects": [[182.8, 110.78, 237.8, 138.28]], "audioType": "source", "start": 0.02, "end": 0.85}]}];
     const pageScale = document.querySelector('.page-scale');
     const pageNative = document.querySelector('#pageNative');
     
@@ -817,7 +817,7 @@
 
       // If parent sentence has authentic original audio and word has exact timestamps:
       // Play directly from parent authentic recording range [word.start, word.end]
-      if (hotspot.audioType === 'source' && hotspot.audioSrc && word.start !== undefined && word.end !== undefined) {
+      if (hotspot.audioSrc && word.start !== undefined && word.end !== undefined && (hotspot.audioType === 'source' || !word.audioSrc || word.audioSrc === hotspot.audioSrc)) {
         audioPlayer.src = hotspot.audioSrc;
         audioPlayer.playbackRate = currentSpeed;
         const st = Math.max(0, word.start - 0.02);
