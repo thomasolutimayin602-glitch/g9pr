@@ -597,7 +597,7 @@
     const hotspots = [{"id": "hotspot_74_0", "kind": "vocab", "text": "身近な中国剪紙", "char_ids": ["p74_c68", "p74_c69", "p74_c70", "p74_c71", "p74_c72", "p74_c73", "p74_c74"], "bbox": [182.8, 110.78, 375.3, 138.28], "rects": [[182.8, 110.78, 375.3, 138.28]], "audioSrc": "audio/1b4a2efa4056fb04.mp3", "audioType": "source", "words": [{"word": "身近な", "char_ids": ["p74_c68", "p74_c69", "p74_c70"], "is_punct": false, "audioSrc": "audio/1b4a2efa4056fb04.mp3", "rect": [182.8, 110.78, 265.3, 138.28], "rects": [[182.8, 110.78, 265.3, 138.28]], "audioType": "source", "start": 0.0, "end": 0.6}, {"word": "中国剪紙", "char_ids": ["p74_c71", "p74_c72", "p74_c73", "p74_c74"], "is_punct": false, "audioSrc": "audio/1b4a2efa4056fb04.mp3", "rect": [265.3, 110.78, 375.3, 138.28], "rects": [[265.3, 110.78, 375.3, 138.28]], "audioType": "source", "start": 0.6, "end": 1.5}]}];
     const pageScale = document.querySelector('.page-scale');
     const pageNative = document.querySelector('#pageNative');
-    
+
     // Panel Toggle Logic
     const pointPanel = document.querySelector('#pointPanel');
     const panelToggleBtn = document.querySelector('#panelToggleBtn');
@@ -631,25 +631,38 @@
       }
     });
 
-    // Audio Player & Speed State
+    // Audio Player & Persistent Speed Control
     const audioPlayer = new Audio();
     let currentSpeed = 1.0;
     let activeAnimationTimeout = null;
+    let activeWordStopRaf = null;
+    let wordStopTimer = null;
     let wordClickTimer = null;
     let lastClickedKey = null;
+    let activeSyncSentenceId = null;
+    let playbackToken = 0;
 
-    // Speed Control Elements
     const speedSlider = document.getElementById('speedSlider');
     const speedVal = document.getElementById('speedVal');
     const speedDec = document.getElementById('speedDec');
     const speedInc = document.getElementById('speedInc');
 
-    function updateSpeed(newSpeed) {
+    function updateSpeed(newSpeed, persist = true) {
       currentSpeed = Math.round(Math.min(2.0, Math.max(0.5, newSpeed)) * 10) / 10;
       speedSlider.value = currentSpeed.toFixed(1);
       speedVal.textContent = currentSpeed.toFixed(1) + 'x';
       audioPlayer.playbackRate = currentSpeed;
+      if (persist) {
+        try { localStorage.setItem('g9_pointread_speed', currentSpeed.toFixed(1)); } catch (e) {}
+      }
     }
+
+    try {
+      const savedSpeed = parseFloat(localStorage.getItem('g9_pointread_speed'));
+      if (!Number.isNaN(savedSpeed) && savedSpeed >= 0.5 && savedSpeed <= 2.0) {
+        updateSpeed(savedSpeed, false);
+      }
+    } catch (e) {}
 
     speedSlider.addEventListener('input', (e) => updateSpeed(parseFloat(e.target.value)));
     speedDec.addEventListener('click', () => updateSpeed(currentSpeed - 0.1));
@@ -667,8 +680,16 @@
     window.addEventListener('orientationchange', resizeScale);
     resizeScale();
 
-    let wordStopTimer = null;
-    let activeSyncSentenceId = null;
+    function clearWordStopWatchers() {
+      if (activeWordStopRaf) {
+        cancelAnimationFrame(activeWordStopRaf);
+        activeWordStopRaf = null;
+      }
+      if (wordStopTimer) {
+        clearTimeout(wordStopTimer);
+        wordStopTimer = null;
+      }
+    }
 
     function clearHighlights() {
       activeSyncSentenceId = null;
@@ -677,20 +698,15 @@
         clearTimeout(activeAnimationTimeout);
         activeAnimationTimeout = null;
       }
-      if (wordStopTimer) {
-        clearTimeout(wordStopTimer);
-        wordStopTimer = null;
-      }
+      clearWordStopWatchers();
       document.querySelectorAll('.pdf-char.active').forEach(el => el.classList.remove('active'));
       document.querySelectorAll('.pdf-char.word-highlight').forEach(el => el.classList.remove('word-highlight'));
       document.querySelectorAll('.point-item.active').forEach(el => el.classList.remove('active'));
     }
 
     function stopAudio() {
-      if (wordStopTimer) {
-        clearTimeout(wordStopTimer);
-        wordStopTimer = null;
-      }
+      playbackToken += 1;
+      clearWordStopWatchers();
       try {
         audioPlayer.pause();
         audioPlayer.currentTime = 0;
@@ -703,27 +719,22 @@
         clearTimeout(activeAnimationTimeout);
         activeAnimationTimeout = null;
       }
-      if (wordStopTimer) {
-        clearTimeout(wordStopTimer);
-        wordStopTimer = null;
-      }
+      clearWordStopWatchers();
       document.querySelectorAll('.pdf-char.word-highlight').forEach(el => el.classList.remove('word-highlight'));
     });
 
     audioPlayer.addEventListener('pause', () => {
+      if (!audioPlayer.paused) return;
       if (activeAnimationTimeout) {
         cancelAnimationFrame(activeAnimationTimeout);
         clearTimeout(activeAnimationTimeout);
         activeAnimationTimeout = null;
       }
-      if (wordStopTimer) {
-        clearTimeout(wordStopTimer);
-        wordStopTimer = null;
-      }
+      clearWordStopWatchers();
       document.querySelectorAll('.pdf-char.word-highlight').forEach(el => el.classList.remove('word-highlight'));
     });
 
-    // Play entire sentence
+    // Single-click: play entire sentence with real-time word-by-word highlight
     function triggerSentence(hid) {
       const hotspot = hotspots.find(h => h.id === hid);
       if (!hotspot) return;
@@ -732,27 +743,23 @@
       stopAudio();
       activeSyncSentenceId = hid;
 
-      // Highlight in sidebar
       const listItem = document.querySelector(`.point-item[data-id="${hid}"]`);
       if (listItem) {
         listItem.classList.add('active');
         listItem.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
       }
 
-      // Turn whole sentence red (including punctuation)
       hotspot.char_ids.forEach(cid => {
         const el = document.getElementById(cid);
         if (el) el.classList.add('active');
       });
 
-      // Play sentence audio at current speed
       if (hotspot.audioSrc) {
         audioPlayer.src = hotspot.audioSrc;
         audioPlayer.playbackRate = currentSpeed;
         audioPlayer.play().catch(e => console.log('Audio playback error:', e));
       }
 
-      // Real-time audio-aligned word highlight (EXCLUDING punctuation!)
       const validWords = (hotspot.words || []).filter(w => !w.is_punct && w.char_ids && w.char_ids.length > 0);
       if (validWords.length > 0) {
         let currentActiveWord = null;
@@ -797,7 +804,7 @@
       }
     }
 
-    // Play word alone (on double-click) - Prioritize authentic native speaker recording
+    // Double-click: play ONLY the clicked word at currentSpeed
     function triggerWordOnly(hid, widx) {
       const hotspot = hotspots.find(h => h.id === hid);
       if (!hotspot || !hotspot.words || !hotspot.words[widx]) return;
@@ -805,14 +812,13 @@
 
       clearHighlights();
       stopAudio();
+      const myToken = playbackToken;
 
-      // Highlight in sidebar
       const listItem = document.querySelector(`.point-item[data-id="${hid}"]`);
       if (listItem) {
         listItem.classList.add('active');
       }
 
-      // Turn ONLY this word red and give it word-highlight
       if (word.char_ids) {
         word.char_ids.forEach(cid => {
           const el = document.getElementById(cid);
@@ -823,23 +829,56 @@
         });
       }
 
-      // If parent sentence has authentic original audio and word has exact timestamps:
-      // Play directly from parent authentic recording range [word.start, word.end]
-      if (hotspot.audioSrc && word.start !== undefined && word.end !== undefined && (hotspot.audioType === 'source' || !word.audioSrc || word.audioSrc === hotspot.audioSrc)) {
+      const validWords = (hotspot.words || []).filter(w => !w.is_punct);
+      if (validWords.length <= 1 && hotspot.audioSrc && (!word.audioSrc || word.audioSrc === hotspot.audioSrc || hotspot.audioType === 'source')) {
         audioPlayer.src = hotspot.audioSrc;
         audioPlayer.playbackRate = currentSpeed;
+        audioPlayer.play().catch(e => console.log('Audio playback error:', e));
+        return;
+      }
+
+      if (hotspot.audioSrc && word.start !== undefined && word.end !== undefined && (hotspot.audioType === 'source' || !word.audioSrc || word.audioSrc === hotspot.audioSrc)) {
         const st = Math.max(0, word.start - 0.02);
         const et = word.end + 0.04;
-        const durMs = Math.max(220, ((et - st) / currentSpeed) * 1000);
+        const fallbackMs = Math.max(600, ((et - st) / currentSpeed) * 1000 + 1200);
+        const targetUrl = new URL(hotspot.audioSrc, location.href).href;
 
-        audioPlayer.currentTime = st;
-        audioPlayer.play().catch(e => console.log('Audio playback error:', e));
+        const beginWatchersAndPlay = () => {
+          if (myToken !== playbackToken) return;
+          try { audioPlayer.currentTime = st; } catch (e) {}
+          audioPlayer.playbackRate = currentSpeed;
+          audioPlayer.play().catch(e => console.log('Audio playback error:', e));
 
-        if (wordStopTimer) clearTimeout(wordStopTimer);
-        wordStopTimer = setTimeout(() => {
-          audioPlayer.pause();
-          wordStopTimer = null;
-        }, durMs);
+          const checkWordEnd = () => {
+            if (myToken !== playbackToken) return;
+            if (!audioPlayer.paused && audioPlayer.currentTime >= et) {
+              audioPlayer.pause();
+              clearWordStopWatchers();
+              return;
+            }
+            if (!audioPlayer.ended) {
+              activeWordStopRaf = requestAnimationFrame(checkWordEnd);
+            }
+          };
+          activeWordStopRaf = requestAnimationFrame(checkWordEnd);
+          wordStopTimer = setTimeout(() => {
+            if (myToken !== playbackToken) return;
+            audioPlayer.pause();
+            clearWordStopWatchers();
+          }, fallbackMs);
+        };
+
+        if (audioPlayer.src === targetUrl && audioPlayer.readyState >= 1) {
+          beginWatchersAndPlay();
+        } else {
+          audioPlayer.src = hotspot.audioSrc;
+          audioPlayer.playbackRate = currentSpeed;
+          if (audioPlayer.readyState >= 1) {
+            beginWatchersAndPlay();
+          } else {
+            audioPlayer.addEventListener('loadedmetadata', beginWatchersAndPlay, { once: true });
+          }
+        }
       } else if (word.audioSrc) {
         audioPlayer.src = word.audioSrc;
         audioPlayer.playbackRate = currentSpeed;
@@ -847,7 +886,6 @@
       }
     }
 
-    // Word hit events: single click -> sentence (260ms delay), double click -> single word
     document.querySelectorAll('.word-hit').forEach(el => {
       el.addEventListener('click', (e) => {
         e.stopPropagation();
@@ -856,7 +894,6 @@
         const key = `${hid}_${widx}`;
 
         if (wordClickTimer && lastClickedKey === key) {
-          // Double click detected!
           clearTimeout(wordClickTimer);
           wordClickTimer = null;
           lastClickedKey = null;
@@ -868,12 +905,11 @@
             wordClickTimer = null;
             lastClickedKey = null;
             triggerSentence(hid);
-          }, 260);
+          }, 250);
         }
       });
     });
 
-    // Sentence hit events (clicks on sentence padding / background) -> trigger immediately
     document.querySelectorAll('.sentence-hit').forEach(el => {
       el.addEventListener('click', (e) => {
         if (wordClickTimer) {
@@ -887,9 +923,8 @@
       });
     });
 
-    // Sidebar list item clicks -> trigger immediately
     document.querySelectorAll('.point-item').forEach(item => {
-      item.addEventListener('click', (e) => {
+      item.addEventListener('click', () => {
         if (wordClickTimer) {
           clearTimeout(wordClickTimer);
           wordClickTimer = null;
