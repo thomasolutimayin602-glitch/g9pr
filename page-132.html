@@ -447,6 +447,11 @@
         max-height: calc(100dvh - 130px);
       }
     }
+      /* Sidebar furigana ruby styling */
+    .item-text { line-height: 1.95; }
+    .item-text ruby { ruby-position: over; }
+    .item-text rt { font-size: 0.62em; color: #64748b; font-weight: 500; }
+    .point-item.active .item-text rt { color: #b91c1c; }
   </style>
 </head>
 <body>
@@ -661,7 +666,7 @@
   </div>
 
   <script>
-    const hotspots = [{"id": "hotspot_132_0", "kind": "vocab", "text": "メモ", "char_ids": ["p132_c138", "p132_c139"], "bbox": [99.64, 71.81, 123.64, 83.81], "rects": [[99.64, 71.81, 123.64, 83.81]], "audioSrc": "audio/64fed44b17192442.mp3", "audioType": "tts", "words": [{"word": "メモ", "char_ids": ["p132_c138", "p132_c139"], "is_punct": false, "audioSrc": "audio/64fed44b17192442.mp3", "rect": [99.64, 71.81, 123.64, 83.81], "rects": [[99.64, 71.81, 123.64, 83.81]], "audioType": "tts", "start": 0.02, "end": 0.25}]}, {"id": "hotspot_132_1", "kind": "vocab", "text": "タイトル", "char_ids": ["p132_c85", "p132_c86", "p132_c87", "p132_c88"], "bbox": [252.22, 263.59, 300.22, 275.59], "rects": [[252.22, 263.59, 300.22, 275.59]], "audioSrc": "audio/5ad96f6f5d3f4ff7.mp3", "audioType": "tts", "words": [{"word": "タイトル", "char_ids": ["p132_c85", "p132_c86", "p132_c87", "p132_c88"], "is_punct": false, "audioSrc": "audio/5ad96f6f5d3f4ff7.mp3", "rect": [252.22, 263.59, 300.22, 275.59], "rects": [[252.22, 263.59, 300.22, 275.59]], "audioType": "tts", "start": 0.02, "end": 0.42}]}];
+    const hotspots = [{"id": "hotspot_132_0", "kind": "vocab", "text": "メモ", "char_ids": ["p132_c138", "p132_c139"], "bbox": [99.64, 71.81, 123.64, 83.81], "rects": [[99.64, 71.81, 123.64, 83.81]], "audioSrc": "audio/64fed44b17192442.mp3", "audioType": "tts", "words": [{"word": "メモ", "char_ids": ["p132_c138", "p132_c139"], "is_punct": false, "audioSrc": "audio/64fed44b17192442.mp3", "rect": [99.64, 71.81, 123.64, 83.81], "rects": [[99.64, 71.81, 123.64, 83.81]], "audioType": "tts", "start": 0.0, "end": 0.74}]}, {"id": "hotspot_132_1", "kind": "vocab", "text": "タイトル", "char_ids": ["p132_c85", "p132_c86", "p132_c87", "p132_c88"], "bbox": [252.22, 263.59, 300.22, 275.59], "rects": [[252.22, 263.59, 300.22, 275.59]], "audioSrc": "audio/5ad96f6f5d3f4ff7.mp3", "audioType": "tts", "words": [{"word": "タイトル", "char_ids": ["p132_c85", "p132_c86", "p132_c87", "p132_c88"], "is_punct": false, "audioSrc": "audio/5ad96f6f5d3f4ff7.mp3", "rect": [252.22, 263.59, 300.22, 275.59], "rects": [[252.22, 263.59, 300.22, 275.59]], "audioType": "tts", "start": 0.0, "end": 0.74}]}];
     const pageScale = document.querySelector('.page-scale');
     const pageNative = document.querySelector('#pageNative');
 

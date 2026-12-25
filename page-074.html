@@ -447,6 +447,11 @@
         max-height: calc(100dvh - 130px);
       }
     }
+      /* Sidebar furigana ruby styling */
+    .item-text { line-height: 1.95; }
+    .item-text ruby { ruby-position: over; }
+    .item-text rt { font-size: 0.62em; color: #64748b; font-weight: 500; }
+    .point-item.active .item-text rt { color: #b91c1c; }
   </style>
 </head>
 <body>
@@ -586,7 +591,7 @@
         </div>
         <div class="sidebar-content">
           <ul class="point-list">
-            <li class="point-item vocab" data-id="hotspot_74_0"><span class="badge badge-vocab">词汇</span><span class="audio-badge source">原声</span><span class="item-text">身近な中国剪紙</span></li>
+            <li class="point-item vocab" data-id="hotspot_74_0"><span class="badge badge-vocab">词汇</span><span class="audio-badge source">原声</span><span class="item-text"><ruby>身近<rt>みぢか</rt></ruby>な<ruby>中国<rt>ちゅうごく</rt></ruby><ruby>剪紙<rt>せんし</rt></ruby></span></li>
           </ul>
         </div>
       </div>

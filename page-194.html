@@ -447,6 +447,11 @@
         max-height: calc(100dvh - 130px);
       }
     }
+      /* Sidebar furigana ruby styling */
+    .item-text { line-height: 1.95; }
+    .item-text ruby { ruby-position: over; }
+    .item-text rt { font-size: 0.62em; color: #64748b; font-weight: 500; }
+    .point-item.active .item-text rt { color: #b91c1c; }
   </style>
 </head>
 <body>
@@ -604,7 +609,7 @@
         </div>
         <div class="sidebar-content">
           <ul class="point-list">
-            <li class="point-item sentence" data-id="hotspot_194_0"><span class="badge badge-sentence">整句</span><span class="audio-badge source">原声</span><span class="item-text">北斗衛星測位システム</span></li>
+            <li class="point-item sentence" data-id="hotspot_194_0"><span class="badge badge-sentence">整句</span><span class="audio-badge source">原声</span><span class="item-text"><ruby>北斗<rt>ほくと</rt></ruby><ruby>衛星<rt>えいせい</rt></ruby><ruby>測位<rt>そくい</rt></ruby>システム</span></li>
           </ul>
         </div>
       </div>

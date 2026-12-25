@@ -447,6 +447,11 @@
         max-height: calc(100dvh - 130px);
       }
     }
+      /* Sidebar furigana ruby styling */
+    .item-text { line-height: 1.95; }
+    .item-text ruby { ruby-position: over; }
+    .item-text rt { font-size: 0.62em; color: #64748b; font-weight: 500; }
+    .point-item.active .item-text rt { color: #b91c1c; }
   </style>
 </head>
 <body>
@@ -594,7 +599,7 @@
         </div>
         <div class="sidebar-content">
           <ul class="point-list">
-            <li class="point-item sentence" data-id="hotspot_8_0"><span class="badge badge-sentence">整句</span><span class="audio-badge source">原声</span><span class="item-text">感謝の気持ち</span></li>
+            <li class="point-item sentence" data-id="hotspot_8_0"><span class="badge badge-sentence">整句</span><span class="audio-badge source">原声</span><span class="item-text"><ruby>感謝<rt>かんしゃ</rt></ruby>の<ruby>気持<rt>きも</rt></ruby>ち</span></li>
           </ul>
         </div>
       </div>
@@ -602,7 +607,7 @@
   </div>
 
   <script>
-    const hotspots = [{"id": "hotspot_8_0", "text": "感謝の気持ち", "kind": "sentence", "bbox": [182.8, 110.78, 347.8, 138.28], "rects": [[182.8, 110.78, 347.8, 138.28]], "char_ids": ["p8_c67", "p8_c68", "p8_c69", "p8_c70", "p8_c71", "p8_c72"], "audioSrc": "audio/dd54cdfb18a0746d.mp3", "words": [{"word": "感謝", "char_ids": ["p8_c67", "p8_c68"], "is_punct": false, "audioSrc": "audio/46d85a3836b77eb2.mp3", "rect": [182.8, 110.78, 237.8, 138.28], "rects": [[182.8, 110.78, 237.8, 138.28]], "start": 0.0, "end": 0.5, "audioType": "source"}, {"word": "の", "char_ids": ["p8_c69"], "is_punct": false, "audioSrc": "audio/56377d14d4ef532a.mp3", "rect": [237.8, 110.78, 265.3, 138.28], "rects": [[237.8, 110.78, 265.3, 138.28]], "start": 0.5, "end": 0.72, "audioType": "source"}, {"word": "気持ち", "char_ids": ["p8_c70", "p8_c71", "p8_c72"], "is_punct": false, "audioSrc": "audio/cdf4fcfd03eed1cc.mp3", "rect": [265.3, 110.78, 347.8, 138.28], "rects": [[265.3, 110.78, 347.8, 138.28]], "start": 0.72, "end": 1.34, "audioType": "source"}], "audioType": "source"}];
+    const hotspots = [{"id": "hotspot_8_0", "text": "感謝の気持ち", "kind": "sentence", "bbox": [182.8, 110.78, 347.8, 138.28], "rects": [[182.8, 110.78, 347.8, 138.28]], "char_ids": ["p8_c67", "p8_c68", "p8_c69", "p8_c70", "p8_c71", "p8_c72"], "audioSrc": "audio/dd54cdfb18a0746d.mp3", "words": [{"word": "感謝", "char_ids": ["p8_c67", "p8_c68"], "is_punct": false, "audioSrc": "audio/46d85a3836b77eb2.mp3", "rect": [182.8, 110.78, 237.8, 138.28], "rects": [[182.8, 110.78, 237.8, 138.28]], "start": 0.0, "end": 0.5, "audioType": "source"}, {"word": "の", "char_ids": ["p8_c69"], "is_punct": false, "audioSrc": "audio/56377d14d4ef532a.mp3", "rect": [237.8, 110.78, 265.3, 138.28], "rects": [[237.8, 110.78, 265.3, 138.28]], "start": 0.5, "end": 0.72, "audioType": "source"}, {"word": "気持ち", "char_ids": ["p8_c70", "p8_c71", "p8_c72"], "is_punct": false, "audioSrc": "audio/dd54cdfb18a0746d.mp3", "rect": [265.3, 110.78, 347.8, 138.28], "rects": [[265.3, 110.78, 347.8, 138.28]], "start": 0.72, "end": 1.34, "audioType": "source"}], "audioType": "source"}];
     const pageScale = document.querySelector('.page-scale');
     const pageNative = document.querySelector('#pageNative');
 

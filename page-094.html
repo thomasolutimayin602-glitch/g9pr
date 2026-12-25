@@ -447,6 +447,11 @@
         max-height: calc(100dvh - 130px);
       }
     }
+      /* Sidebar furigana ruby styling */
+    .item-text { line-height: 1.95; }
+    .item-text ruby { ruby-position: over; }
+    .item-text rt { font-size: 0.62em; color: #64748b; font-weight: 500; }
+    .point-item.active .item-text rt { color: #b91c1c; }
   </style>
 </head>
 <body>
@@ -670,7 +675,7 @@
         <div class="sidebar-content">
           <ul class="point-list">
             <li class="point-item vocab" data-id="hotspot_94_0"><span class="badge badge-vocab">词汇</span><span class="audio-badge synth">合成</span><span class="item-text">テーマ</span></li>
-<li class="point-item vocab" data-id="hotspot_94_1"><span class="badge badge-vocab">词汇</span><span class="audio-badge synth">合成</span><span class="item-text">内容</span></li>
+<li class="point-item vocab" data-id="hotspot_94_1"><span class="badge badge-vocab">词汇</span><span class="audio-badge synth">合成</span><span class="item-text"><ruby>内容<rt>ないよう</rt></ruby></span></li>
           </ul>
         </div>
       </div>
@@ -678,7 +683,7 @@
   </div>
 
   <script>
-    const hotspots = [{"id": "hotspot_94_0", "kind": "vocab", "text": "テーマ", "char_ids": ["p94_c64", "p94_c65", "p94_c66"], "bbox": [101.74, 87.17, 137.74, 99.17], "rects": [[101.74, 87.17, 137.74, 99.17]], "audioSrc": "audio/e41540e21785f881.mp3", "audioType": "tts", "words": [{"word": "テーマ", "char_ids": ["p94_c64", "p94_c65", "p94_c66"], "is_punct": false, "audioSrc": "audio/e41540e21785f881.mp3", "rect": [101.74, 87.17, 137.74, 99.17], "rects": [[101.74, 87.17, 137.74, 99.17]], "audioType": "tts", "start": 0.02, "end": 0.33}]}, {"id": "hotspot_94_1", "kind": "vocab", "text": "内容", "char_ids": ["p94_c68", "p94_c71"], "bbox": [101.74, 135.17, 137.74, 147.17], "rects": [[101.74, 135.17, 137.74, 147.17]], "audioSrc": "audio/504c628d5bc3ca1c.mp3", "audioType": "tts", "words": [{"word": "内容", "char_ids": ["p94_c68", "p94_c71"], "is_punct": false, "audioSrc": "audio/504c628d5bc3ca1c.mp3", "rect": [101.74, 135.17, 137.74, 147.17], "rects": [[101.74, 135.17, 137.74, 147.17]], "audioType": "tts", "start": 0.02, "end": 0.5}]}];
+    const hotspots = [{"id": "hotspot_94_0", "kind": "vocab", "text": "テーマ", "char_ids": ["p94_c64", "p94_c65", "p94_c66"], "bbox": [101.74, 87.17, 137.74, 99.17], "rects": [[101.74, 87.17, 137.74, 99.17]], "audioSrc": "audio/e41540e21785f881.mp3", "audioType": "tts", "words": [{"word": "テーマ", "char_ids": ["p94_c64", "p94_c65", "p94_c66"], "is_punct": false, "audioSrc": "audio/e41540e21785f881.mp3", "rect": [101.74, 87.17, 137.74, 99.17], "rects": [[101.74, 87.17, 137.74, 99.17]], "audioType": "tts", "start": 0.0, "end": 0.67}]}, {"id": "hotspot_94_1", "kind": "vocab", "text": "内容", "char_ids": ["p94_c68", "p94_c71"], "bbox": [101.74, 135.17, 137.74, 147.17], "rects": [[101.74, 135.17, 137.74, 147.17]], "audioSrc": "audio/504c628d5bc3ca1c.mp3", "audioType": "tts", "words": [{"word": "内容", "char_ids": ["p94_c68", "p94_c71"], "is_punct": false, "audioSrc": "audio/504c628d5bc3ca1c.mp3", "rect": [101.74, 135.17, 137.74, 147.17], "rects": [[101.74, 135.17, 137.74, 147.17]], "audioType": "tts", "start": 0.0, "end": 0.84}]}];
     const pageScale = document.querySelector('.page-scale');
     const pageNative = document.querySelector('#pageNative');
 

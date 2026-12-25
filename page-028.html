@@ -447,6 +447,11 @@
         max-height: calc(100dvh - 130px);
       }
     }
+      /* Sidebar furigana ruby styling */
+    .item-text { line-height: 1.95; }
+    .item-text ruby { ruby-position: over; }
+    .item-text rt { font-size: 0.62em; color: #64748b; font-weight: 500; }
+    .point-item.active .item-text rt { color: #b91c1c; }
   </style>
 </head>
 <body>
@@ -667,10 +672,10 @@
         </div>
         <div class="sidebar-content">
           <ul class="point-list">
-            <li class="point-item vocab" data-id="hotspot_28_0"><span class="badge badge-vocab">词汇</span><span class="audio-badge source">原声</span><span class="item-text">時間</span></li>
-<li class="point-item vocab" data-id="hotspot_28_1"><span class="badge badge-vocab">词汇</span><span class="audio-badge source">原声</span><span class="item-text">場所・交通機関</span></li>
-<li class="point-item vocab" data-id="hotspot_28_2"><span class="badge badge-vocab">词汇</span><span class="audio-badge source">原声</span><span class="item-text">活動の内容</span></li>
-<li class="point-item vocab" data-id="hotspot_28_3"><span class="badge badge-vocab">词汇</span><span class="audio-badge source">原声</span><span class="item-text">備考</span></li>
+            <li class="point-item vocab" data-id="hotspot_28_0"><span class="badge badge-vocab">词汇</span><span class="audio-badge source">原声</span><span class="item-text"><ruby>時間<rt>じかん</rt></ruby></span></li>
+<li class="point-item vocab" data-id="hotspot_28_1"><span class="badge badge-vocab">词汇</span><span class="audio-badge source">原声</span><span class="item-text"><ruby>場所<rt>ばしょ</rt></ruby>・<ruby>交通機関<rt>こうつうきかん</rt></ruby></span></li>
+<li class="point-item vocab" data-id="hotspot_28_2"><span class="badge badge-vocab">词汇</span><span class="audio-badge source">原声</span><span class="item-text"><ruby>活動<rt>かつどう</rt></ruby>の<ruby>内容<rt>ないよう</rt></ruby></span></li>
+<li class="point-item vocab" data-id="hotspot_28_3"><span class="badge badge-vocab">词汇</span><span class="audio-badge source">原声</span><span class="item-text"><ruby>備考<rt>びこう</rt></ruby></span></li>
           </ul>
         </div>
       </div>

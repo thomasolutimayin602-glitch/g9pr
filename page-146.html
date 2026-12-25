@@ -447,6 +447,11 @@
         max-height: calc(100dvh - 130px);
       }
     }
+      /* Sidebar furigana ruby styling */
+    .item-text { line-height: 1.95; }
+    .item-text ruby { ruby-position: over; }
+    .item-text rt { font-size: 0.62em; color: #64748b; font-weight: 500; }
+    .point-item.active .item-text rt { color: #b91c1c; }
   </style>
 </head>
 <body>
@@ -600,7 +605,7 @@
         </div>
         <div class="sidebar-content">
           <ul class="point-list">
-            <li class="point-item vocab" data-id="hotspot_146_0"><span class="badge badge-vocab">词汇</span><span class="audio-badge synth">合成</span><span class="item-text">わたしの夢</span></li>
+            <li class="point-item vocab" data-id="hotspot_146_0"><span class="badge badge-vocab">词汇</span><span class="audio-badge synth">合成</span><span class="item-text">わたしの<ruby>夢<rt>ゆめ</rt></ruby></span></li>
           </ul>
         </div>
       </div>
@@ -608,7 +613,7 @@
   </div>
 
   <script>
-    const hotspots = [{"id": "hotspot_146_0", "kind": "vocab", "text": "わたしの夢", "char_ids": ["p146_c18", "p146_c19", "p146_c20", "p146_c21", "p146_c22"], "bbox": [249.51, 103.17, 302.01, 113.67], "rects": [[249.51, 103.17, 302.01, 113.67]], "audioSrc": "audio/2ef4642d86ee25e5.mp3", "audioType": "tts", "words": [{"word": "わたし", "char_ids": ["p146_c18", "p146_c19", "p146_c20"], "is_punct": false, "audioSrc": "audio/2ef4642d86ee25e5.mp3", "rect": [249.51, 103.17, 281.01, 113.67], "rects": [[249.51, 103.17, 281.01, 113.67]], "audioType": "tts", "start": 0.0, "end": 0.3}, {"word": "の", "char_ids": ["p146_c21"], "is_punct": false, "audioSrc": "audio/2ef4642d86ee25e5.mp3", "rect": [281.01, 103.17, 291.51, 113.67], "rects": [[281.01, 103.17, 291.51, 113.67]], "audioType": "tts", "start": 0.3, "end": 0.5}, {"word": "夢", "char_ids": ["p146_c22"], "is_punct": false, "audioSrc": "audio/2ef4642d86ee25e5.mp3", "rect": [291.51, 103.17, 302.01, 113.67], "rects": [[291.51, 103.17, 302.01, 113.67]], "audioType": "tts", "start": 0.5, "end": 0.72}]}];
+    const hotspots = [{"id": "hotspot_146_0", "kind": "vocab", "text": "わたしの夢", "char_ids": ["p146_c18", "p146_c19", "p146_c20", "p146_c21", "p146_c22"], "bbox": [249.51, 103.17, 302.01, 113.67], "rects": [[249.51, 103.17, 302.01, 113.67]], "audioSrc": "audio/2ef4642d86ee25e5.mp3", "audioType": "tts", "words": [{"word": "わたし", "char_ids": ["p146_c18", "p146_c19", "p146_c20"], "is_punct": false, "audioSrc": "audio/2ef4642d86ee25e5.mp3", "rect": [249.51, 103.17, 281.01, 113.67], "rects": [[249.51, 103.17, 281.01, 113.67]], "audioType": "tts", "start": 0.0, "end": 0.38}, {"word": "の", "char_ids": ["p146_c21"], "is_punct": false, "audioSrc": "audio/2ef4642d86ee25e5.mp3", "rect": [281.01, 103.17, 291.51, 113.67], "rects": [[281.01, 103.17, 291.51, 113.67]], "audioType": "tts", "start": 0.38, "end": 0.62}, {"word": "夢", "char_ids": ["p146_c22"], "is_punct": false, "audioSrc": "audio/2ef4642d86ee25e5.mp3", "rect": [291.51, 103.17, 302.01, 113.67], "rects": [[291.51, 103.17, 302.01, 113.67]], "audioType": "tts", "start": 0.62, "end": 0.88}]}];
     const pageScale = document.querySelector('.page-scale');
     const pageNative = document.querySelector('#pageNative');
 

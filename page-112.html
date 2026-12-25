@@ -447,6 +447,11 @@
         max-height: calc(100dvh - 130px);
       }
     }
+      /* Sidebar furigana ruby styling */
+    .item-text { line-height: 1.95; }
+    .item-text ruby { ruby-position: over; }
+    .item-text rt { font-size: 0.62em; color: #64748b; font-weight: 500; }
+    .point-item.active .item-text rt { color: #b91c1c; }
   </style>
 </head>
 <body>
@@ -602,7 +607,7 @@
         </div>
         <div class="sidebar-content">
           <ul class="point-list">
-            <li class="point-item sentence" data-id="hotspot_112_0"><span class="badge badge-sentence">整句</span><span class="audio-badge source">原声</span><span class="item-text">インターネットの利用状況</span></li>
+            <li class="point-item sentence" data-id="hotspot_112_0"><span class="badge badge-sentence">整句</span><span class="audio-badge source">原声</span><span class="item-text">インターネットの<ruby>利用<rt>りよう</rt></ruby><ruby>状況<rt>じょうきょう</rt></ruby></span></li>
           </ul>
         </div>
       </div>
